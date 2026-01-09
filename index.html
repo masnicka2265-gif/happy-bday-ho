@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For You 💌</title>
+  <link rel="stylesheet" href="style.css">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- PAGE 1: ENVELOPE -->
+  <section id="page1" class="page active">
+    <div class="envelope">
+      <div class="heart-btn" onclick="goTo('page2')">❤</div>
+      <div class="decorations">
+  <img src="icons/heart1.png" class="decor" alt="">
+  <img src="icons/heart2.png" class="decor" alt="">
+  <img src="icons/peony.png" class="decor" alt="">
+  <img src="icons/fatasss2.png" class="decor" alt="">
+  <img src="icons/fatasss1.png" class="decor" alt="">
+  <img src="icons/fatasss3.png" class="decor" alt="">
+</div>
+
+    </div>
+  </section>
+
+  <!-- PAGE 2: LETTER -->
+  <section id="page2" class="page">
+    <div class="letter-card">
+      <p>
+      Pismo.
+      </p>
+
+      <div class="cake-btn" onclick="goTo('page3')">🍰</div>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+<!-- PAGE 3: FINAL HAPPY BIRTHDAY -->
+<section id="page3" class="page">
+  <div class="video-wrapper">
+
+    <h1 class="birthday-title">HAPPY BIRTHDAY </h1>
+
+    <video controls>
+      <source src="guitar-video.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <!-- Hearts/confetti overlay -->
+    <div class="hearts">
+      <span>💛</span>
+      <span>❤️</span>
+      <span>🖤</span>
+      <span>💖</span>
+    </div>
+  </div>
+</section>
+

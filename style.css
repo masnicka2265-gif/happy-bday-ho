@@ -1,0 +1,216 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background: #0f0f16;
+  color: #eaeaea;
+}
+
+
+
+/* page system */
+.page { display: none; 
+height: 100vh; 
+justify-content: center; 
+align-items: center; 
+animation: fade 0.6s ease; }
+
+.page.active {
+  display: flex;
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ---------- PAGE 1 ---------- */
+
+.envelope {
+  width: 260px;
+  height: 170px;
+  background: #1a1a22;
+  border-radius: 12px;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+/* envelope flap */
+.envelope::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(0 0, 50% 45%, 100% 0);
+  background: #222233;
+}
+
+.heart-btn {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  cursor: pointer;
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.15); }
+  100% { transform: translateX(-50%) scale(1); }
+}
+#page1 {
+  position: relative;      /* uvijek staviti za overlay ili dekoracije */
+  min-height: 100vh;
+  background: url("cuties.jpg") no-repeat center center;
+  background-size: cover;
+}
+
+
+/* ---------- PAGE 2 ---------- */
+
+.letter-card {
+  background: rgba(210, 190, 165, 0.85); /* topla smeđa */
+  color: #3b2f2f;
+  width: 85%;
+  max-width: 500px;
+  padding: 35px;
+  border-radius: 20px;
+  position: relative;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+  backdrop-filter: blur(4px);
+}
+
+
+.letter-card p {
+  font-family: 'Dancing Script', cursive;
+  font-size: 22px;
+  line-height: 1.7;
+}
+
+
+/* cake button */
+.cake-btn {
+  font-size: 28px;
+  margin-top: 25px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.cake-btn:hover {
+  transform: scale(1.15);
+}
+#page2 {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  background: url("romanti.jpg") no-repeat center center;
+  background-size: cover;
+}
+/* ---------- PAGE 3 ---------- */
+#page3 {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;      /* uvijek staviti za overlay ili dekoracije */
+  min-height: 100vh;
+  background: url("kvalitetananivou.jpg") no-repeat center top;
+  background-size: cover;
+
+}
+
+
+.video-wrapper {
+  position: relative;
+  background: rgba(30, 20, 15, 0.85);
+  padding: 30px;
+  border-radius: 24px;
+  max-width: 520px;
+  width: 90%;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  text-align: center;
+  backdrop-filter: blur(6px);
+  border: 2px solid #d4af37; /* gold frame */
+}
+
+.birthday-title {
+  font-family: 'Dancing Script', cursive; /* ili Playfair Display ako želiš klasično */
+  font-size: 48px;
+  color: #f5d6a0; /* warm golden */
+  margin-bottom: 20px;
+  letter-spacing: 2px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.video-wrapper video {
+  width: 100%;
+  border-radius: 16px;
+  outline: none;
+  background: #000;
+  border: 1px solid #d4af37; /* subtle gold border */
+}
+
+/* hearts/confetti animation */
+.hearts {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  pointer-events: none;
+}
+
+.hearts span {
+  position: absolute;
+  font-size: 24px;
+  animation: floatUp 5s infinite;
+  opacity: 0.8;
+}
+
+.hearts span:nth-child(1) { left: 10%; animation-delay: 0s; }
+.hearts span:nth-child(2) { left: 35%; animation-delay: 1s; }
+.hearts span:nth-child(3) { left: 60%; animation-delay: 2s; }
+.hearts span:nth-child(4) { left: 80%; animation-delay: 3s; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) scale(1); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: translateY(-150px) scale(1.2); opacity: 0; }
+}
+.decorations {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.decor {
+  position: absolute;
+  width: 30px; /* prilagodi po želji */
+  animation: floatConfetti 6s infinite;
+  opacity: 0.8;
+}
+
+/* random pozicije i delay */
+.decor:nth-child(1) { left: 5%; animation-delay: 0s; }
+.decor:nth-child(2) { left: 25%; animation-delay: 1s; }
+.decor:nth-child(3) { left: 50%; animation-delay: 2s; }
+.decor:nth-child(4) { left: 70%; animation-delay: 3s; }
+
+@keyframes floatConfetti {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 1; }
+  50% { transform: translateY(-80px) rotate(20deg); }
+  100% { transform: translateY(-160px) rotate(-20deg); opacity: 0; }
+}
